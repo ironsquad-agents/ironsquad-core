@@ -9,12 +9,12 @@ trail of everything they do.
 
 | Squad | Purpose |
 |---|---|
-| Core (nucleo) | Receives requests, coordinates squads, replies to requesters |
-| Access (acessos) | VPN, database users and IAM access |
-| AWS-Ops (aws-ops) | Restarts, deploys, DNS, parameters |
-| Observability (observabilidade) | Health monitoring and alerts (read-only) |
-| FinOps (finops) | Cost tracking, reports and savings opportunities |
-| DevSecOps (devsecops) | Vulnerabilities, exposed secrets, configuration compliance |
+| Orchestrator | Receives requests, coordinates squads, replies to requesters |
+| Access | VPN, database users and IAM access |
+| AWS-Ops | Restarts, deploys, DNS, parameters |
+| Observability | Health monitoring and alerts (read-only) |
+| FinOps | Cost tracking, reports and savings opportunities |
+| DevSecOps | Vulnerabilities, exposed secrets, configuration compliance |
 | Executor | The only component with cloud permissions; runs approved tasks |
 
 ## Principles
@@ -30,7 +30,7 @@ trail of everything they do.
 ## Layout
 
 ```
-core/        nucleo, executor, approval engine, audit, connectors, admin API
+core/        orchestrator, executor, approval engine, audit, connectors, admin API
 squads/      one package per squad (extension interface)
 config/      example installation config
 migrations/  database schema (applied automatically on startup)

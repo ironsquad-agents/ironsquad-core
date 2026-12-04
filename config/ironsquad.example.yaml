@@ -15,4 +15,4 @@ connectors:
   email:
     enabled: false
 squads:
-  enabled: [acessos, aws-ops, observabilidade, finops, devsecops]
+  enabled: [access, aws-ops, observability, finops, devsecops]
