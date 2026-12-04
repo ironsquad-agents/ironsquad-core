@@ -1,6 +1,9 @@
 # IronSquad Agents — Individual and Corporate Contributor License Agreement (draft)
 
+**Language / Idioma:** [English](CLA.md) · [Português (BR)](CLA.pt-BR.md) · [Español](CLA.es.md)
+
 > DRAFT — to be reviewed by a lawyer before the first external contribution.
+> The English version is the legally binding one; translations are provided for convenience.
 
 By submitting a contribution you agree that:
 

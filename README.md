@@ -1,5 +1,7 @@
 # IronSquad Agents — Core
 
+**Language / Idioma:** [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md)
+
 An open-core platform that runs a technology operations team made of AI agents,
 organized in **squads**. Agents take requests from chat and email, act on cloud
 infrastructure only through policies and human approval, and keep a full audit
@@ -35,7 +37,7 @@ squads/      one package per squad (extension interface)
 config/      example installation config
 migrations/  database schema (applied automatically on startup)
 deploy/helm/ Helm chart
-docs/        documentation and ADRs
+docs/        documentation and ADRs (docs/en, docs/pt-BR, docs/es)
 ```
 
 ## License
