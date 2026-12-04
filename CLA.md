@@ -7,7 +7,7 @@
 
 By submitting a contribution you agree that:
 
-1. You grant Anderson Dutra (the project owner) and recipients of the software a
+1. You grant CorExpert (https://www.corexpert.com.br), the project owner, and recipients of the software a
    perpetual, worldwide, non-exclusive, royalty-free, irrevocable copyright
    license to reproduce, prepare derivative works of, publicly display,
    sublicense and distribute your contribution and derivative works, **including

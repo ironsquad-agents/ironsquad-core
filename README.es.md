@@ -41,6 +41,10 @@ deploy/helm/ chart de Helm
 docs/        documentación y ADRs (docs/en, docs/pt-BR, docs/es)
 ```
 
+## Mantenedor
+
+IronSquad Agents es creado, desarrollado y mantenido por **[CorExpert](https://www.corexpert.com.br)**.
+
 ## Licencia
 
 Apache License 2.0 — ver [LICENSE](LICENSE). Las contribuciones requieren firmar el

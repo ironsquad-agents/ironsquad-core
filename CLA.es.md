@@ -7,7 +7,7 @@
 
 Al enviar una contribución, aceptas que:
 
-1. Otorgas a Anderson Dutra (titular del proyecto) y a los destinatarios del software
+1. Otorgas a CorExpert (https://www.corexpert.com.br), titular del proyecto, y a los destinatarios del software
    una licencia de derechos de autor perpetua, mundial, no exclusiva, gratuita e
    irrevocable para reproducir, crear obras derivadas, exhibir públicamente,
    sublicenciar y distribuir tu contribución y obras derivadas, **incluso bajo
