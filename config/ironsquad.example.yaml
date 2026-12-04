@@ -1,0 +1,18 @@
+# Installation config (the only file a customer edits). Business rules are NOT here:
+# they live in the database and are managed through the admin API.
+database:
+  url_secret_ref: "secret://ironsquad/database-url"
+queue:
+  type: sqs            # sqs | redis
+  url: ""
+identity:
+  provider: oidc
+  issuer: ""
+connectors:
+  slack:
+    enabled: false
+    token_secret_ref: "secret://ironsquad/slack-token"
+  email:
+    enabled: false
+squads:
+  enabled: [acessos, aws-ops, observabilidade, finops, devsecops]

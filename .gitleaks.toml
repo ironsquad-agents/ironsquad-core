@@ -1,0 +1,8 @@
+title = "ironsquad gitleaks"
+[extend]
+useDefault = true
+[[rules]]
+id = "aws-account-id"
+description = "AWS account id"
+regex = '''\b\d{12}\b'''
+keywords = ["arn:aws", "account"]
