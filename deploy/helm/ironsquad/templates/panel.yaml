@@ -1,0 +1,101 @@
+{{- if .Values.panel.enabled }}
+{{- $p := .Values.panel }}{{- $a := .Values.auth }}
+{{- if not $a.existingSecret }}{{ fail "auth.existingSecret is required (client-id, client-secret, cookie-secret)" }}{{ end }}
+{{- if not (or $p.allowedEmails $p.allowedDomains) }}{{ fail "panel.allowedEmails or panel.allowedDomains is required (the panel fails closed)" }}{{ end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-panel
+  labels: {{- include "ironsquad.labels" . | nindent 4 }}
+    app.kubernetes.io/component: panel
+spec:
+  replicas: {{ $p.replicas }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: panel}
+  template:
+    metadata:
+      labels: {{- include "ironsquad.labels" . | nindent 8 }}
+        app.kubernetes.io/component: panel
+    spec:
+      {{- with $p.serviceAccountName }}
+      serviceAccountName: {{ . }}
+      {{- end }}
+      automountServiceAccountToken: {{ if $p.serviceAccountName }}true{{ else }}false{{ end }}
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: panel
+          image: "{{ $p.image.repository }}:{{ $p.image.tag }}"
+          env:
+            - {name: PANEL_TITLE, value: {{ $p.title | quote }}}
+            - {name: PANEL_ALLOWED_EMAILS, value: {{ join "," $p.allowedEmails | quote }}}
+            - {name: PANEL_ALLOWED_DOMAINS, value: {{ join "," $p.allowedDomains | quote }}}
+            - {name: PANEL_GITHUB_REPOS, value: {{ join "," $p.githubRepos | quote }}}
+            - {name: WORKSPACE_BACKEND, value: {{ $p.workspace.backend | quote }}}
+            - {name: WORKSPACE_S3_BUCKET, value: {{ $p.workspace.s3Bucket | quote }}}
+            - {name: WORKSPACE_S3_PREFIX, value: {{ $p.workspace.s3Prefix | quote }}}
+            - {name: PANEL_ACTIONS_KEY, value: {{ $p.workspace.actionsKey | quote }}}
+            {{- if $p.githubTokenSecret }}
+            - name: GITHUB_TOKEN
+              valueFrom: {secretKeyRef: {name: {{ $p.githubTokenSecret }}, key: token}}
+            {{- end }}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {{- toYaml $p.resources | nindent 12 }}
+        - name: auth
+          image: "{{ $a.image.repository }}:{{ $a.image.tag }}"
+          args:
+            - --http-address=0.0.0.0:4180
+            - --upstream=http://127.0.0.1:8080/
+            - --provider=oidc
+            - --oidc-issuer-url={{ $a.oidcIssuerUrl }}
+            - --reverse-proxy=true
+            - --pass-user-headers=true
+            - --skip-provider-button=true
+            - --cookie-secure=true
+            - --cookie-samesite=lax
+            - --ping-path=/oauth2/ping
+            {{- if $a.emailDomains }}
+            {{- range $a.emailDomains }}
+            - --email-domain={{ . }}
+            {{- end }}
+            {{- else }}
+            - --email-domain=*
+            {{- end }}
+          env:
+            - name: OAUTH2_PROXY_CLIENT_ID
+              valueFrom: {secretKeyRef: {name: {{ $a.existingSecret }}, key: client-id}}
+            - name: OAUTH2_PROXY_CLIENT_SECRET
+              valueFrom: {secretKeyRef: {name: {{ $a.existingSecret }}, key: client-secret}}
+            - name: OAUTH2_PROXY_COOKIE_SECRET
+              valueFrom: {secretKeyRef: {name: {{ $a.existingSecret }}, key: cookie-secret}}
+          ports: [{name: http, containerPort: 4180}]
+          readinessProbe: {httpGet: {path: /oauth2/ping, port: http}}
+          livenessProbe: {httpGet: {path: /oauth2/ping, port: http}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {{- toYaml $a.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-panel
+  labels: {{- include "ironsquad.labels" . | nindent 4 }}
+spec:
+  selector: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: panel}
+  ports: [{name: http, port: 80, targetPort: http}]
+{{- if .Values.route.enabled }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}-panel
+  labels: {{- include "ironsquad.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - name: {{ required "route.gateway.name is required" .Values.route.gateway.name }}
+      {{- with .Values.route.gateway.namespace }}
+      namespace: {{ . }}
+      {{- end }}
+  hostnames: [{{ required "route.hostname is required" .Values.route.hostname | quote }}]
+  rules:
+    - backendRefs: [{name: {{ .Release.Name }}-panel, port: 80}]
+{{- end }}
+{{- end }}
