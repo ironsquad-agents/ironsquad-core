@@ -5,6 +5,18 @@ database:
 queue:
   type: sqs            # sqs | redis
   url: ""
+workspace:            # shared place for agent memories, docs and hand-offs (ADR 0002)
+  backend: s3          # s3 | gcs | azure_blob | git | filesystem
+  s3:
+    bucket: ""
+    prefix: ""
+  git:
+    url: ""            # e.g. https://git.example.com/org/agents-workspace.git
+    branch: main
+    token_secret_ref: "secret://ironsquad/workspace-git-token"
+    require_pr_for_common: true
+  filesystem:
+    path: /var/lib/ironsquad/workspace   # dev/test only
 identity:
   provider: oidc
   issuer: ""
