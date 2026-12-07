@@ -1,0 +1,41 @@
+# Installation values. Business rules are NOT here: they are data in the database.
+panel:
+  enabled: true
+  replicas: 1
+  image:
+    repository: ghcr.io/ironsquad-agents/ironsquad-panel
+    tag: "0.1.0"
+  title: "IronSquad — human actions"
+  allowedEmails: []          # e.g. [owner@example.com]
+  allowedDomains: []         # e.g. [example.com]
+  githubRepos: []            # e.g. [org/repo]
+  githubTokenSecret: ""      # existing Secret with key "token" (optional)
+  workspace:
+    backend: s3              # s3 | filesystem  (ADR 0002)
+    s3Bucket: ""
+    s3Prefix: ""
+    actionsKey: common/human-actions.json
+  serviceAccountName: ""     # with cloud identity (e.g. EKS Pod Identity) to read the workspace
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {cpu: 250m, memory: 128Mi}
+
+auth:
+  # oauth2-proxy in front of the panel. Any OIDC provider (Google Workspace now, Keycloak/AD later).
+  image:
+    repository: quay.io/oauth2-proxy/oauth2-proxy
+    tag: v7.7.1
+  oidcIssuerUrl: https://accounts.google.com
+  emailDomains: []           # extra check at the proxy, e.g. [example.com]
+  existingSecret: ""         # Secret with keys client-id, client-secret, cookie-secret
+  resources:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {cpu: 200m, memory: 128Mi}
+
+route:
+  # Gateway API HTTPRoute. Set enabled=false to expose the Service your own way.
+  enabled: true
+  hostname: ""               # e.g. panel.example.com
+  gateway:
+    name: ""
+    namespace: ""

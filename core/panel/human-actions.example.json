@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "id": "apply-example-1",
+      "title": "Run the approved infrastructure apply",
+      "kind": "apply",
+      "priority": "high",
+      "scope": "production",
+      "blocks": "new storage buckets for the application",
+      "since": "2026-12-01",
+      "link": "https://example.com/runs/1",
+      "detail": "Plan code abc123; targets module.storage"
+    },
+    {
+      "id": "decision-example-2",
+      "title": "Decide whether to enable the new message topic",
+      "kind": "decision",
+      "priority": "medium",
+      "scope": "production",
+      "blocks": "applies without explicit targets"
+    }
+  ]
+}

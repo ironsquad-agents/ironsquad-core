@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ironsquad
+description: IronSquad Agents — open-core platform for AI agent squads
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
